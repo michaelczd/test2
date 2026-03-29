@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>微信红包</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #e4393c;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: -apple-system, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+        }
+
+        /* 红包封面 - 全屏红色背景，中间白色卡片 */
+        .redpacket-cover {
+            width: 100%;
+            max-width: 320px;
+            margin: 0 auto;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        /* 白色卡片区域 */
+        .redpacket-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        /* 红色顶部区域 - 只有恭喜发财大吉大利 */
+        .red-header {
+            background: #e4393c;
+            padding: 45px 20px 38px;
+            text-align: center;
+        }
+
+        .red-header h2 {
+            color: #ffd966;
+            font-size: 26px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            line-height: 1.4;
+        }
+
+        /* 圆形开字按钮 */
+        .open-circle {
+            width: 62px;
+            height: 62px;
+            background: #ffc107;
+            border-radius: 50%;
+            margin: -31px auto 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 34px;
+            font-weight: bold;
+            color: #e4393c;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 底部白色区域 */
+        .white-footer {
+            padding: 25px 20px 30px;
+            text-align: center;
+            background: #fff;
+        }
+
+        .white-footer p {
+            color: #999;
+            font-size: 14px;
+        }
+
+        /* 结果页面 - 红包打开后 */
+        .result-page {
+            display: none;
+            width: 100%;
+            max-width: 320px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .result-page.show {
+            display: block;
+        }
+
+        .result-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .result-red-header {
+            background: #e4393c;
+            padding: 45px 20px 40px;
+        }
+
+        .result-red-header .emoji {
+            font-size: 64px;
+            margin-bottom: 10px;
+        }
+
+        .result-red-header h1 {
+            font-size: 26px;
+            font-weight: 500;
+            color: #ffd966;
+        }
+
+        .result-white-content {
+            padding: 35px 25px 40px;
+            background: #fff;
+        }
+
+        .money-amount {
+            font-size: 48px;
+            font-weight: bold;
+            color: #e4393c;
+            margin-bottom: 20px;
+        }
+
+        .money-amount small {
+            font-size: 18px;
+            font-weight: normal;
+        }
+
+        .trick-message {
+            background: #f8f8f8;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .trick-message .main-text {
+            font-size: 20px;
+            font-weight: 600;
+            color: #e4393c;
+            margin-bottom: 8px;
+        }
+
+        .trick-message .sub-text {
+            font-size: 14px;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        .confirm-btn {
+            background: #e4393c;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 500;
+            margin-top: 15px;
+            cursor: pointer;
+            width: 80%;
+            font-family: inherit;
+        }
+
+        .confirm-btn:active {
+            background: #c72a2c;
+            transform: scale(0.97);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 红包封面 -->
+    <div id="cover" class="redpacket-cover" onclick="openPacket()">
+        <div class="redpacket-card">
+            <div class="red-header">
+                <h2>恭喜发财<br>大吉大利</h2>
+            </div>
+            <div class="open-circle">开</div>
+            <div class="white-footer">
+                <p>微信红包</p >
+            </div>
+        </div>
+    </div>
+
+    <!-- 打开后的整蛊页面 -->
+    <div id="result" class="result-page">
+        <div class="result-card">
+            <div class="result-red-header">
+                <div class="emoji">🤡</div>
+                <h1>愚人节快乐</h1>
+            </div>
+            <div class="result-white-content">
+                <div class="money-amount">0.00 <small>元</small></div>
+                <div class="trick-message">
+                    <div class="main-text">😝 被骗了吧！</div>
+                    <div class="sub-text">下次真发~ 愚人节快乐！</div>
+                </div>
+                <button class="confirm-btn" onclick="closeResult()">我知道了</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openPacket() {
+            document.getElementById('cover').style.display = 'none';
+            document.getElementById('result').classList.add('show');
+        }
+        
+        function closeResult() {
+            document.getElementById('cover').style.display = 'block';
+            document.getElementById('result').classList.remove('show');
+        }
+    </script>
+</body>
+</html>
